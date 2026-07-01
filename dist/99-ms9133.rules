@@ -1,0 +1,3 @@
+# MacroSilicon MS9133 USB3-to-HDMI adapter: let the logged-in user (and the
+# plugdev group) claim the raw USB device so ms9133d can run unprivileged.
+SUBSYSTEM=="usb", ATTRS{idVendor}=="345f", ATTRS{idProduct}=="9133", MODE="0660", GROUP="plugdev", TAG+="uaccess"
