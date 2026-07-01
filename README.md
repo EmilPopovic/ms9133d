@@ -18,7 +18,7 @@ blitting`). Only mutter has a CPU-copy fallback.
 
 So ms9133d does what DisplayLink does instead:
 
-```
+```txt
 compositor  ──renders──►  evdi virtual GPU (shows as DVI-I-1, real monitor EDID)
                               │ grab XRGB + damage rects
                               ▼
@@ -45,7 +45,7 @@ comfortably in USB 3.0 bandwidth (~250 MB/s of ~400 practical).
 ## Install
 
 ```sh
-git clone --recursive https://github.com/YOURUSER/ms9133d
+git clone --recursive https://github.com/EmilPopovic/ms9133d
 cd ms9133d
 
 # 1. evdi kernel module via DKMS (rebuilds itself on kernel updates;
@@ -97,7 +97,7 @@ systemctl --user restart ms9133d
 The service runs `ms9133d` with defaults (60 fps, EDID read from the
 monitor through the adapter). Run it by hand for diagnostics:
 
-```
+```txt
 ms9133d [--fps N] [--edid FILE] [--hello N]
 ```
 
@@ -113,7 +113,7 @@ ms9133d [--fps N] [--edid FILE] [--hello N]
 The output appears as **DVI-I-1** (evdi connector) with your monitor's
 real EDID. Treat it like any other output. Hyprland example:
 
-```
+```txt
 monitor = DVI-I-1, 1920x1080@60, auto-right, 1
 workspace = 6, monitor:DVI-I-1, default:true, persistent:true
 ```

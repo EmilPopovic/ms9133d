@@ -27,7 +27,7 @@ HID class-report framing, `wValue 0x0300`, `wIndex 0`:
 ## Register map (as far as known)
 
 | reg | dir | meaning |
-|---|---|---|
+| --- | --- | --- |
 | `0x01` | W | resolution: `w_be16, h_be16, pixfmt_be16` (`0x2200` = UYVY, `0x1100` = RGB untested) |
 | `0x02` | W | mode select: `mode_be16, w_be16, h_be16` (mode numbers below) |
 | `0x03` | W | `03` — part of init/modeset liturgy (function unknown) |
@@ -47,7 +47,7 @@ truly cold device and you get either no lock at all, or — worse — a *fake*
 lock (`fb07 == 0x02` with no TMDS signal, bulk FIFO jamming after ~60 KB).
 Byte-for-byte from the capture:
 
-```
+```txt
 READ  ff00 c424 c650 c30f 5aa5 31 30 32      # enum reads
 READ  c008 c009
 WRITE 07 <= 01 02                            # power on
@@ -60,7 +60,7 @@ READ  c000..c0ff                             # EDID
 
 ## Modeset + the lock dance
 
-```
+```txt
 WRITE 07 <= 01 02                            # power on (again)
 READ  32, fb07
 WRITE 05 <= 00
@@ -84,7 +84,7 @@ retries is normal.
 
 ## Frame format (bulk EP 0x04)
 
-```
+```txt
 header (8B):  ff 00 | x/16 | y_be16 | w/16 | h_be16
 body:         UYVY 4:2:2, 2 bytes/pixel, w*2 bytes per row, h rows
 terminator:   ff c0 00 00 00 00 00 00
@@ -114,7 +114,7 @@ terminator:   ff c0 00 00 00 00 00 00
 
 ## Teardown (unplug capture)
 
-```
+```txt
 WRITE 05 <= 00
 WRITE 04 <= 00
 ```
@@ -129,7 +129,7 @@ Confirmed by capture: `0x8100` = 1920×1080@60. Inherited from the ms912x
 driver's table for the related `534d:6021` device (spot-checked working):
 
 | mode | resolution | | mode | resolution |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | `0x8100` | 1920×1080@60 | | `0x5b00` | 1280×960@60 |
 | `0x7800` | 1680×1050@60 | | `0x5700` | 1280×800@60 |
 | `0x7300` | 1600×1200@60 | | `0x5400` | 1280×768@60 |
